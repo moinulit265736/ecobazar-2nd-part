@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBazar</title>
+    <link rel="shortcut icon" href="./image/FV ICON.png" type="image/x-icon">
+    <link rel="stylesheet" href="./css/Vegetables.css">
+    <link rel="stylesheet" href="./css/login.css">
+    <link rel="stylesheet" href="./css/signup.css">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+
+    <!-- TOP HEADER -->
+    <header>
+        <div class="top-header">
+            <div class="container">
+                <div class="row">
+                    <div class="top-header-content">
+
+                        <div class="store-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Store Location: Lincoln- 344, Illinois, Chicago, USA</span>
+                        </div>
+
+                        <div class="top-right">
+
+                            <!-- LANGUAGE -->
+                            <select name="language" id="language">
+                                <option value="en">Eng</option>
+                                <option value="bn">Bang</option>
+                            </select>
+
+                            <!-- CURRENCY -->
+                            <select name="currency" id="currency">
+                                <option value="USD">USD</option>
+                                <option value="TK">TK</option>
+                            </select>
+
+                            <!-- DARK MODE -->
+                            <div class="theme-toggle">
+                                <input type="checkbox" id="darkModeToggle">
+
+                                <label for="darkModeToggle" class="toggle-label">
+
+                                    <span class="toggle-icon sun">
+                                        <i class="fa-solid fa-sun"></i>
+                                    </span>
+
+                                    <span class="toggle-icon moon">
+                                        <i class="fa-solid fa-moon"></i>
+                                    </span>
+
+                                    <span class="toggle-circle"></span>
+
+                                </label>
+                            </div>
+
+                            <!-- LOGIN / SIGNUP -->
+                            <div class="auth-links">
+                                <a href="login.html">Login</a>
+                                <span>/</span>
+                                <a href="signup.html">Sign Up</a>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDDLE HEADER -->
+        <section class="middle-header">
+            <div class="container">
+                <div class="row">
+                    <div class="middle-header-content">
+
+                        <!-- Logo -->
+                        <div class="logo">
+                            <a href="index.html">
+                                <img src="./image/logo.png" alt="Ecobazar">
+                            </a>
+                        </div>
+
+                        <!-- Search -->
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" id="productSearch" placeholder="Search products..."
+                                aria-label="Search products">
+                            <button type="button" id="productSearchBtn">Search</button>
+                        </div>
+
+                        <!-- Cart -->
+                        <div class="header-icons">
+
+                            <a href="./wishlist.html" class="wishlist-icon">
+                                <i class="fa-regular fa-heart"></i>
+                            </a>
+
+
+
+                            <!-- CART START -->
+                            <div class="cart-wrapper">
+
+                                <div class="cart-trigger" id="cartTrigger">
+
+                                    <div class="cart-icon">
+                                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M11.3333 14.1667H7.08333L4.25 29.75H29.75L26.9167 14.1667H22.6667M11.3333 14.1667V9.91667C11.3333 6.78705 13.8704 4.25 17 4.25C20.1296 4.25 22.6667 6.78705 22.6667 9.91667V14.1667M11.3333 14.1667H22.6667M11.3333 14.1667V18.4167M22.6667 14.1667V18.4167"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke="#1A1A1A" />
+                                        </svg>
+
+                                        <span class="cart-count">0</span>
+                                    </div>
+
+                                    <div class="cart-info">
+                                        <p>Shopping Cart</p>
+                                        <a href="#">$0.00</a>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <!-- CART END -->
+
+
+                            <!-- CART OVERLAY -->
+                            <div class="cart-overlay" id="cartOverlay"></div>
+
+
+                            <!-- CART SIDEBAR -->
+                            <div class="cart-sidebar" id="cartSidebar">
+
+                                <div class="cart-header">
+                                    <h3>Shopping Cart <span>(0)</span></h3>
+
+                                    <button type="button" id="closeCart">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+                                </div>
+
+                                <div class="cart-body">
+
+                                    <div class="empty-cart">
+                                        <i class="fa-solid fa-bag-shopping"></i>
+                                        <h4>Your cart is empty</h4>
+                                        <p>Looks like you haven't added anything yet.</p>
+                                    </div>
+
+                                </div>
+
+                                <div class="cart-footer">
+
+                                    <div class="cart-subtotal">
+                                        <span>Subtotal:</span>
+                                        <strong>$0.00</strong>
+                                    </div>
+
+                                    <button class="checkout-btn">Checkout</button>
+
+                                    <button class="continue-shopping" id="continueShopping">
+                                        Continue Shopping
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVBAR -->
+        <nav class="main-navbar">
+            <div class="container">
+
+                <div class="row">
+                    <div class="navbar-content">
+
+                        <!-- ALL CATEGORIES -->
+                        <div class="all-categories">
+
+                            <a href="javascript:void(0)" class="category-btn" id="categoryBtn">
+                                <i class="fa-solid fa-bars"></i>
+                                All Categories
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </a>
+
+                            <ul class="category-dropdown" id="categoryDropdown">
+                                <li><a href="./Vegetables.html">Fresh Vegetables</a></li>
+                                <li><a href="#">Fresh Fruits</a></li>
+                                <li><a href="#">Cooking Oil</a></li>
+                                <li><a href="#">Meat & Fish</a></li>
+                                <li><a href="#">Milk & Dairy</a></li>
+                                <li><a href="#">Snacks & Sweets</a></li>
+                                <li><a href="#">Beverages</a></li>
+                                <li><a href="#">Bakery & Biscuits</a></li>
+                            </ul>
+
+                        </div>
+
+                        <!-- MAIN MENU -->
+                        <ul class="nav-list">
+
+                            <li>
+                                <a href="./index.html" class="active">Home</a>
+                            </li>
+
+                            <!-- Shop Dropdown -->
+                            <li class="shop-dropdown">
+                                <a href="#" id="shopMenuBtn">Shop</a>
+
+                                <ul class="shop-menu" id="shopDropdown">
+
+                                    <li>
+                                        <a href="./shopingcart.html">Shopping Cart</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="./wishlist.html">Wishlist</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="./checkout.html">Checkout</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="./Vegetables.html">All Products</a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            <!-- Pages Dropdown -->
+                            <li class="pages-dropdown">
+                                <a href="#">Pages</a>
+
+                                <ul class="pages-menu">
+
+                                    <li>
+                                        <a href="./Faqs.html">FAQs</a>
+                                    </li>
+
+
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">Blog</a>
+                            </li>
+
+                            <li>
+                                <a href="./about.html">About Us</a>
+                            </li>
+
+                            <li>
+                                <a href="./contact.html">Contact Us</a>
+                            </li>
+
+                        </ul>
+                        <!-- MOBILE NUMBER -->
+                        <div class="nav-phone">
+
+                            <i class="fa-solid fa-phone-volume"></i>
+
+                            <a href="tel:+12195550114">
+                                (219) 555-0114
+                            </a>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+        </nav>
+
+
+    </header>
+
+
+    <main>
+
+
+        <section class="checkout-section py-5">
+            <div class="container">
+
+                <form id="checkoutForm">
+
+                    <div class="row g-4">
+
+                        <!-- LEFT SIDE: BILLING INFORMATION -->
+                        <div class="col-12 col-lg-8 ">
+                            <h4 class="fs-4 fw-semibold text-dark mb-4">
+                                Billing Information
+                            </h4>
+
+                            <div class="row g-3">
+
+                                <!-- First Name -->
+                                <div class="col-md-4">
+                                    <label class="form-label">First name</label>
+                                    <input type="text" class="form-control" placeholder="Your first name" required>
+                                </div>
+
+                                <!-- Last Name -->
+                                <div class="col-md-4">
+                                    <label class="form-label">Last name</label>
+                                    <input type="text" class="form-control" placeholder="Your last name" required>
+                                </div>
+
+                                <!-- Company -->
+                                <div class="col-md-4">
+                                    <label class="form-label">Company Name <span
+                                            class="text-muted">(optional)</span></label>
+                                    <input type="text" class="form-control" placeholder="Company name">
+                                </div>
+
+                                <!-- Street Address -->
+                                <div class="col-12">
+                                    <label class="form-label">Street Address</label>
+                                    <input type="text" class="form-control" placeholder="Street address" required>
+                                </div>
+
+                                <!-- Country -->
+                                <div class="col-md-4">
+                                    <label class="form-label">Country / Region</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select</option>
+                                        <option>Bangladesh</option>
+                                        <option>United States</option>
+                                        <option>India</option>
+                                        <option>United Kingdom</option>
+                                    </select>
+                                </div>
+
+                                <!-- State -->
+                                <div class="col-md-4">
+                                    <label class="form-label">States</label>
+                                    <select class="form-select" required>
+                                        <option value="">Select</option>
+                                        <option>Chattogram</option>
+                                        <option>Dhaka</option>
+                                        <option>Rajshahi</option>
+                                        <option>Khulna</option>
+                                        <option>Sylhet</option>
+                                    </select>
+                                </div>
+
+                                <!-- Zip Code -->
+                                <div class="col-md-4">
+                                    <label class="form-label">Zip Code</label>
+                                    <input type="text" class="form-control" placeholder="Zip Code" required>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" placeholder="Email Address" required>
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" placeholder="Phone number" required>
+                                </div>
+
+                                <!-- Different Address -->
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="differentAddress">
+                                        <label class="form-check-label" for="differentAddress">
+                                            Ship to a different address
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Alternative Address -->
+                                <div class="col-12" id="differentAddressBox" style="display:none;">
+
+                                    <h5 class="mt-3 mb-3">Shipping Address</h5>
+
+                                    <div class="row g-3">
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">First name</label>
+                                            <input type="text" class="form-control" placeholder="First name">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Last name</label>
+                                            <input type="text" class="form-control" placeholder="Last name">
+                                        </div>
+
+                                        <div class="col-12">
+                                            <label class="form-label">Street Address</label>
+                                            <input type="text" class="form-control" placeholder="Street address">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">City</label>
+                                            <input type="text" class="form-control" placeholder="City">
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label class="form-label">Zip Code</label>
+                                            <input type="text" class="form-control" placeholder="Zip Code">
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <hr class="my-4">
+
+                            <!-- Additional Info -->
+                            <h4 class="mb-3">Additional Info</h4>
+
+                            <label class="form-label">Order Notes (Optional)</label>
+
+                            <textarea class="form-control" rows="4"
+                                placeholder="Notes about your order, e.g. special notes for delivery"></textarea>
+
+                        </div>
+
+
+                        <!-- RIGHT SIDE: ORDER SUMMARY -->
+                        <div class="col-lg-4">
+
+                            <div class="border rounded-3 p-3">
+
+                                <h5 class="mb-3">Order Summary</h5>
+
+                                <!-- Product 1 -->
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="./image/small05.png" alt="">
+                                        <div>
+                                            <small>Green Capsicum x5</small>
+                                        </div>
+                                    </div>
+
+                                    <strong class="small">$70.00</strong>
+
+                                </div>
+
+                                <!-- Product 2 -->
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="./image/small04.png" alt="">
+                                        <div>
+                                            <small>Red Capsicum x1</small>
+                                        </div>
+                                    </div>
+
+                                    <strong class="small">$14.00</strong>
+
+                                </div>
+
+                                <hr>
+
+                                <!-- Subtotal -->
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="text-muted">Subtotal:</span>
+                                    <strong>$84.00</strong>
+                                </div>
+
+                                <!-- Shipping -->
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span class="text-muted">Shipping:</span>
+                                    <strong>Free</strong>
+                                </div>
+
+                                <hr>
+
+                                <!-- Total -->
+                                <div class="d-flex justify-content-between mb-4">
+                                    <span>Total:</span>
+                                    <strong class="fs-5">$84.00</strong>
+                                </div>
+
+                                <!-- Payment Method -->
+                                <h5 class="mb-3">Payment Method</h5>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="cashPayment"
+                                        value="Cash on Delivery" checked>
+                                    <label class="form-check-label" for="cashPayment">
+                                        Cash on Delivery
+                                    </label>
+                                </div>
+
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="paypalPayment"
+                                        value="PayPal">
+                                    <label class="form-check-label" for="paypalPayment">
+                                        Paypal
+                                    </label>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" name="paymentMethod" id="amazonPayment"
+                                        value="Amazon Pay">
+                                    <label class="form-check-label" for="amazonPayment">
+                                        Amazon Pay
+                                    </label>
+                                </div>
+
+                                <!-- Place Order -->
+                                <button type="submit" class="btn btn-success w-100 rounded-pill py-3">
+                                    Place Order
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <div class="container">
+
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="./image/logo.png" alt="Ecobazar">
+                    </a>
+                </div>
+
+                <div class="news-text">
+                    <h3>Subscribe our Newsletter</h3>
+                    <p>Pellentesque eu nibh eget mauris congue mattis mattis.</p>
+                </div>
+
+                <form class="subscribe">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+
+            </div>
+        </section>
+
+
+
+        <!--=================================== 
+         NEWS LETTER SECTION END 
+     ==================================== -->
+
+
+
+
+
+    </main>
+
+
+
+  <!--=================================== 
+        FOOTER PRODUCTS  SECTION START 
+     ==================================== -->
+
+
+
+    <footer class="shopery-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-container">
+
+                <!-- About -->
+                <div class="footer-col about-col">
+                    <div class="footerlogo"> <a href="/index.html"><img src="./image/FV ICON.png" alt=""></a>
+                        <h3>EcoBazar</h3>
+                    </div>
+
+                    <p>
+                        Morbi cursus porttitor enim lobortis molestie.
+                        Duis gravida turpis dui, eget bibendum magna
+                        congue nec.
+                    </p>
+
+                    <div class="contact-info">
+                        <a href="tel:2195550114">(219) 555-0114</a>
+                        <span>or</span>
+                        <a href="mailto:Proxy@gmail.com">Proxy@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- My Account -->
+                <div class="footer-col">
+                    <h4>My Account</h4>
+                   <ul>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Order History</a></li>
+                        <li><a href="./shopingcart.html">Shopping Cart</a></li>
+                        <li><a href="./wishlist.html">Wishlist</a></li>
+                        <li><a href="./setting.html">Settings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Helps -->
+                <div class="footer-col">
+                    <h4>Helps</h4>
+                    <ul>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="#">Faqs</a></li>
+                        <li><a href="#">Terms & Condition</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Proxy -->
+                <div class="footer-col">
+                    <h4>Proxy</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Product</a></li>
+                        <li><a href="#">Products Details</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+
+                <!-- Instagram -->
+
+                <div class="footer-col instagram-col">
+                    <h4>Instagram</h4>
+
+                    <div class="instagram-grid">
+                        <a href="#"><img src="./image/F01.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F02.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F03.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F04.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F05.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F05.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F06.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F07.png" alt="Instagram"></a>
+                    </div>
+
+                    <button type="button" id="openSubscribe">
+                        Subscribe
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <div class="bottom-container">
+
+                <div class="social-links">
+                    <a href="#" class="facebook"><img src="./image/Social Media.png" alt=""></a>
+                    <a href="#" class="facebook"><img src="./image/Social Media (1).png" alt=""></a>
+                    <a href="#" class="facebook"><img src="./image/Social Media (2).png" alt=""></a>
+                    <a href="#" class="facebook"><img src="./image/Social Media (3).png" alt=""></a>
+                </div>
+
+                <p>Shopery eCommerce © 2021. All Rights Reserved</p>
+
+                <div class="payment-methods">
+                    <a href="#"><img src="./image/Method=ApplePay.png" alt=""></a>
+                    <a href="#"><img src="./image/Method=Visa.png" alt=""></a>
+                    <a href="#"><img src="./image/Method=Discover.png" alt=""></a>
+                    <a href="#"><img src="./image/Method=Mastercard.png" alt=""></a>
+                    <a href="#"><img src="./image/Cart.png" alt=""></a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    <!-- SUBSCRIBE POPUP START -->
+    <div class="subscribe-popup-overlay" id="subscribePopup">
+
+        <div class="subscribe-popup">
+
+            <!-- Close Button -->
+            <button type="button" class="subscribe-popup-close" id="subscribeClose">
+                &times;
+            </button>
+
+            <!-- Left Image -->
+            <div class="subscribe-popup-image">
+                <img src="./image/BG.png" alt="Subscribe">
+            </div>
+
+            <!-- Right Content -->
+            <div class="subscribe-popup-content">
+
+                <h2>
+                    Subscribe to Our<br>
+                    Newsletter
+                </h2>
+
+                <p>
+                    Subscribe to our newsletter and save your
+                    <strong>20% money</strong> with discount code today.
+                </p>
+
+                <!-- Subscribe Form -->
+                <form id="subscribeForm">
+
+                    <input type="email" id="subscribeEmail" placeholder="Enter your email" required>
+
+                    <button type="submit">
+                        Subscribe
+                    </button>
+
+                </form>
+
+                <!-- Don't Show Again -->
+                <label class="subscribe-dont-show">
+                    <input type="checkbox" id="subscribeDontShow">
+                    Do not show this window
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- SUBSCRIBE POPUP END -->
+
+
+
+    <!--=================================== 
+        FOOTER PRODUCTS  SECTION END 
+     ==================================== -->
+
+
+
+
+
+
+    <script src="login.js"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/newsletter.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

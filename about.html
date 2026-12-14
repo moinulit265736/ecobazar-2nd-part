@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoBazar - Shopping Cart</title>
+
+    <link rel="shortcut icon" href="./image/FV ICON.png" type="image/x-icon">
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="./css/Vegetables.css">
+    <link rel="stylesheet" href="./css/login.css">
+    <link rel="stylesheet" href="./css/signup.css">
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+</head>
+
+<body>
+
+    <!-- =================================
+         HEADER START
+    ================================== -->
+
+    <header>
+
+        <!-- TOP HEADER -->
+        <div class="top-header">
+            <div class="container">
+                <div class="row">
+
+                    <div class="top-header-content">
+
+                        <div class="store-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Store Location: Lincoln- 344, Illinois, Chicago, USA</span>
+                        </div>
+
+                        <div class="top-right">
+
+                            <select name="language" id="language">
+                                <option value="en">Eng</option>
+                                <option value="bn">Bang</option>
+                            </select>
+
+                            <select name="currency" id="currency">
+                                <option value="USD">USD</option>
+                                <option value="TK">TK</option>
+                            </select>
+
+                            <!-- DARK MODE -->
+                            <div class="theme-toggle">
+                                <input type="checkbox" id="darkModeToggle">
+
+                                <label for="darkModeToggle" class="toggle-label">
+
+                                    <span class="toggle-icon sun">
+                                        <i class="fa-solid fa-sun"></i>
+                                    </span>
+
+                                    <span class="toggle-icon moon">
+                                        <i class="fa-solid fa-moon"></i>
+                                    </span>
+
+                                    <span class="toggle-circle"></span>
+
+                                </label>
+                            </div>
+
+                            <!-- LOGIN / SIGNUP -->
+                            <div class="auth-links">
+                                <a href="./login.html">Login</a>
+                                <span>/</span>
+                                <a href="./signup.html">Sign Up</a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- MIDDLE HEADER -->
+        <section class="middle-header">
+
+            <div class="container">
+                <div class="row">
+
+                    <div class="middle-header-content">
+
+                        <!-- LOGO -->
+                        <div class="logo">
+                            <a href="./index.html">
+                                <img src="./image/logo.png" alt="Ecobazar">
+                            </a>
+                        </div>
+
+                        <!-- SEARCH -->
+                        <div class="search-box">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="search" id="productSearch" placeholder="Search products..."
+                                aria-label="Search products">
+
+                            <button type="button" id="productSearchBtn">
+                                Search
+                            </button>
+
+                        </div>
+
+
+                        <!-- HEADER ICONS -->
+                        <div class="header-icons">
+
+                            <a href="#" class="wishlist-icon">
+                                <i class="fa-regular fa-heart"></i>
+                            </a>
+
+
+                            <!-- CART START -->
+                            <div class="cart-wrapper">
+
+                                <div class="cart-trigger" id="cartTrigger">
+
+                                    <div class="cart-icon">
+
+                                        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+
+                                            <path
+                                                d="M11.3333 14.1667H7.08333L4.25 29.75H29.75L26.9167 14.1667H22.6667M11.3333 14.1667V9.91667C11.3333 6.78705 13.8704 4.25 17 4.25C20.1296 4.25 22.6667 6.78705 22.6667 9.91667V14.1667M11.3333 14.1667H22.6667M11.3333 14.1667V18.4167M22.6667 14.1667V18.4167"
+                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke="#1A1A1A" />
+
+                                        </svg>
+
+                                        <span class="cart-count">0</span>
+
+                                    </div>
+
+                                    <div class="cart-info">
+                                        <p>Shopping Cart</p>
+                                        <a href="#">$0.00</a>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <!-- CART END -->
+
+
+                            <!-- CART OVERLAY -->
+                            <div class="cart-overlay" id="cartOverlay"></div>
+
+
+                            <!-- CART SIDEBAR -->
+                            <div class="cart-sidebar" id="cartSidebar">
+
+                                <div class="cart-header">
+
+                                    <h3>Shopping Cart <span>(0)</span></h3>
+
+                                    <button type="button" id="closeCart">
+                                        <i class="fa-solid fa-xmark"></i>
+                                    </button>
+
+                                </div>
+
+                                <div class="cart-body">
+
+                                    <div class="empty-cart">
+
+                                        <i class="fa-solid fa-bag-shopping"></i>
+
+                                        <h4>Your cart is empty</h4>
+
+                                        <p>Looks like you haven't added anything yet.</p>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="cart-footer">
+
+                                    <div class="cart-subtotal">
+                                        <span>Subtotal:</span>
+                                        <strong>$0.00</strong>
+                                    </div>
+
+                                    <button class="checkout-btn">
+                                        Checkout
+                                    </button>
+
+                                    <button class="continue-shopping" id="continueShopping">
+                                        Continue Shopping
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- NAVBAR -->
+        <nav class="main-navbar">
+
+            <div class="container">
+                <div class="row">
+
+                    <div class="navbar-content">
+
+                        <!-- ALL CATEGORIES -->
+                        <div class="all-categories">
+
+                            <a href="javascript:void(0)" class="category-btn" id="categoryBtn">
+
+                                <i class="fa-solid fa-bars"></i>
+
+                                All Categories
+
+                                <i class="fa-solid fa-chevron-down"></i>
+
+                            </a>
+
+                            <ul class="category-dropdown" id="categoryDropdown">
+
+                                <li><a href="./Vegetables.html">Fresh Vegetables</a></li>
+                                <li><a href="#">Fresh Fruits</a></li>
+                                <li><a href="#">Cooking Oil</a></li>
+                                <li><a href="#">Meat & Fish</a></li>
+                                <li><a href="#">Milk & Dairy</a></li>
+                                <li><a href="#">Snacks & Sweets</a></li>
+                                <li><a href="#">Beverages</a></li>
+                                <li><a href="#">Bakery & Biscuits</a></li>
+
+                            </ul>
+
+                        </div>
+
+
+                        <!-- MAIN MENU -->
+                         <ul class="nav-list">
+
+                            <li>
+                                <a href="./index.html" class="active">Home</a>
+                            </li>
+
+                            <!-- Shop Dropdown -->
+                            <li class="shop-dropdown">
+                                <a href="#" id="shopMenuBtn">Shop</a>
+
+                                <ul class="shop-menu" id="shopDropdown">
+
+                                    <li>
+                                        <a href="./shopingcart.html">Shopping Cart</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="./wishlist.html">Wishlist</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="./checkout.html">Checkout</a>
+                                    </li>
+
+                                    <li>
+                                        <a href="./Vegetables.html">All Products</a>
+                                    </li>
+
+                                </ul>
+                            </li>
+                            <!-- Pages Dropdown -->
+                            <li class="pages-dropdown">
+                                <a href="#">Pages</a>
+
+                                <ul class="pages-menu">
+
+                                    <li>
+                                        <a href="./Faqs.html">FAQs</a>
+                                    </li>
+
+                                    
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#">Blog</a>
+                            </li>
+
+                            <li>
+                                <a href="./about.html">About Us</a>
+                            </li>
+
+                            <li>
+                                <a href="./contact.html">Contact Us</a>
+                            </li>
+
+                        </ul>
+
+                        <!-- PHONE -->
+                        <div class="nav-phone">
+
+                            <i class="fa-solid fa-phone-volume"></i>
+
+                            <a href="tel:+12195550114">
+                                (219) 555-0114
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- =================================
+         HEADER END
+    ================================== -->
+
+
+  
+
+
+   
+<!-- =====================================
+     ABOUT US PAGE
+===================================== -->
+
+<main class="about-page">
+
+
+    <!-- =====================================
+         SECTION 01 - TRUSTED ORGANIC STORE
+    ====================================== -->
+
+    <section class="about-trusted-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <!-- LEFT CONTENT -->
+                <div class="col-lg-6">
+
+                    <div class="about-trusted-content">
+
+                        <h2>
+                            100% Trusted
+                            <br>
+                            Organic Food Store
+                        </h2>
+
+                        <p>
+                            Morbi porttitor ligula in nunc varius sagittis.
+                            Proin dui nisi, laoreet ut tempor ac, cursus vitae eros.
+                            Cras quis ultricies elit. Proin ac lectus arcu.
+                            Maecenas aliquet vel tellus at accumsan.
+                            Donec a eros non massa vulputate ornare.
+                            Vivamus ornare commodo ante, at commodo felis congue vitae.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT IMAGE -->
+                <div class="col-lg-6">
+
+                    <div class="about-trusted-image">
+
+                        <img
+                            src="./image/about01.png"
+                            alt="Trusted Organic Food Store"
+                            class="img-fluid"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         SECTION 02 - WHY CHOOSE US
+    ====================================== -->
+
+    <section class="about-choose-section">
+<div class="container">
+         <div class="container-fluid">
+
+            <div class="row align-items-center">
+
+                <!-- LEFT IMAGE -->
+                <div class="col-lg-6 p-0">
+
+                    <div class="about-choose-image">
+
+                        <img
+                            src="./image/abount02.png"
+                            alt="Organic Farmer"
+                            class="img-fluid"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT CONTENT -->
+                <div class="col-lg-6">
+
+                    <div class="about-choose-content">
+
+                        <h2>
+                            100% Trusted
+                            <br>
+                            Organic Food Store
+                        </h2>
+
+                        <p class="about-choose-description">
+                            Pellentesque a ante vulputate leo porttitor luctus sed eget eros.
+                            Nulla et rhoncus neque. Duis non diam eget est luctus tincidunt
+                            at a mi. Nulla eu eros consequat tortor tincidunt feugiat.
+                        </p>
+
+
+                        <!-- FEATURES -->
+                        <div class="about-features">
+
+                            <div class="row">
+
+                                <!-- FEATURE 01 -->
+                                <div class="col-md-6">
+
+                                    <div class="about-feature-item">
+
+                                        <div class="about-feature-icon">
+                                            <i class="fa-solid fa-leaf"></i>
+                                        </div>
+
+                                        <div class="about-feature-text">
+                                            <h4>100% Organic Food</h4>
+                                            <p>100% healthy & fresh food.</p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- FEATURE 02 -->
+                                <div class="col-md-6">
+
+                                    <div class="about-feature-item">
+
+                                        <div class="about-feature-icon">
+                                            <i class="fa-solid fa-headset"></i>
+                                        </div>
+
+                                        <div class="about-feature-text">
+                                            <h4>Great Support 24/7</h4>
+                                            <p>Instant access to Contact.</p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- FEATURE 03 -->
+                                <div class="col-md-6">
+
+                                    <div class="about-feature-item">
+
+                                        <div class="about-feature-icon">
+                                            <i class="fa-solid fa-star"></i>
+                                        </div>
+
+                                        <div class="about-feature-text">
+                                            <h4>Customer Feedback</h4>
+                                            <p>Our happy customer.</p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- FEATURE 04 -->
+                                <div class="col-md-6">
+
+                                    <div class="about-feature-item">
+
+                                        <div class="about-feature-icon">
+                                            <i class="fa-solid fa-bag-shopping"></i>
+                                        </div>
+
+                                        <div class="about-feature-text">
+                                            <h4>100% Secure Payment</h4>
+                                            <p>We ensure your money is safe.</p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- FEATURE 05 -->
+                                <div class="col-md-6">
+
+                                    <div class="about-feature-item">
+
+                                        <div class="about-feature-icon">
+                                            <i class="fa-solid fa-truck-fast"></i>
+                                        </div>
+
+                                        <div class="about-feature-text">
+                                            <h4>Free Shipping</h4>
+                                            <p>Free shipping with discount.</p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- FEATURE 06 -->
+                                <div class="col-md-6">
+
+                                    <div class="about-feature-item">
+
+                                        <div class="about-feature-icon">
+                                            <i class="fa-solid fa-box"></i>
+                                        </div>
+
+                                        <div class="about-feature-text">
+                                            <h4>100% Organic Food</h4>
+                                            <p>100% healthy & fresh food.</p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+</div>
+   
+    </section>
+
+
+
+    <!-- =====================================
+         SECTION 03 - DELIVERY SECTION
+    ====================================== -->
+
+    <section class="about-delivery-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <!-- LEFT CONTENT -->
+                <div class="col-lg-6">
+
+                    <div class="about-delivery-content">
+
+                        <h2>
+                            We Delivered, You
+                            <br>
+                            Enjoy Your Order.
+                        </h2>
+
+                        <p>
+                            Ut suscipit egestas suscipit. Sed posuere pellentesque nunc,
+                            ultrices consectetur velit dapibus eu. Mauris sollicitudin
+                            dignissim diam, ac mattis eros accumsan rhoncus.
+                            Curabitur auctor bibendum nunc eget elementum.
+                        </p>
+
+
+                        <!-- DELIVERY BENEFITS -->
+                        <ul class="about-delivery-list">
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Sed in metus pellentesque.
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Fusce et ex commodo, aliquam nulla efficitur, tempus lorem.
+                            </li>
+
+                            <li>
+                                <i class="fa-solid fa-circle-check"></i>
+                                Maecenas ut nunc fringilla erat varius.
+                            </li>
+
+                        </ul>
+
+
+                        <!-- SHOP BUTTON -->
+                        <a href="./Vegetables.html" class="about-shop-btn">
+                            Shop Now
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT IMAGE -->
+                <div class="col-lg-6">
+
+                    <div class="about-delivery-image">
+
+                        <img
+                            src="./image/about03.png"
+                            alt="EcoBazar Delivery Service"
+                            class="img-fluid"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+  <!-- =====================================
+     OUR AWESOME TEAM
+   ===================================== -->
+
+
+   <section class="team-section py-5">
+
+    <div class="container">
+
+        <!-- TITLE -->
+        <div class="text-center mb-4">
+            <h2 class="fw-semibold">Our Awesome Team</h2>
+            <p>
+                Pellentesque a ante vulputate leo porttitor luctus sed eget eros. Nulla et rhoncus <br>
+                neque. Duis non diam eget est luctus tincidunt a a mi.
+            </p>
+        </div>
+
+
+        <div id="teamCarousel" class="carousel slide">
+
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+
+                    <div class="row g-3">
+
+                        <!-- MEMBER 01 -->
+                        <div class="col-6 col-lg-3">
+                            <a href="./team/jenny-wilson.html" class="team-card-link">
+
+                                <div class="card border-0 shadow-sm h-100">
+
+                                    <div class="team-image position-relative">
+                                        <img src="./image/tem01.png"
+                                             class="card-img-top"
+                                             alt="Jenny Wilson">
+
+                                        
+                                    </div>
+
+                                    <div class="card-body py-2">
+                                        <h6 class="mb-1">Jenny Wilson</h6>
+                                        <small class="text-muted">Ceo & Founder</small>
+                                    </div>
+
+                                </div>
+
+                            </a>
+                        </div>
+
+
+                        <!-- MEMBER 02 -->
+                        <div class="col-6 col-lg-3">
+                            <a href="./team/jane-cooper.html" class="team-card-link">
+
+                                <div class="card border-0 shadow-sm h-100">
+
+                                    <img src="./image/tem02.png"
+                                         class="card-img-top"
+                                         alt="Jane Cooper">
+
+                                    <div class="card-body py-2">
+                                        <h6 class="mb-1">Jane Cooper</h6>
+                                        <small class="text-muted">Worker</small>
+                                    </div>
+
+                                </div>
+
+                            </a>
+                        </div>
+
+
+                        <!-- MEMBER 03 -->
+                        <div class="col-6 col-lg-3">
+                            <a href="./team/cody-fisher.html" class="team-card-link">
+
+                                <div class="card border-0 shadow-sm h-100">
+
+                                    <img src="./image/tem03.png"
+                                         class="card-img-top"
+                                         alt="Cody Fisher">
+
+                                    <div class="card-body py-2">
+                                        <h6 class="mb-1">Cody Fisher</h6>
+                                        <small class="text-muted">Security Guard</small>
+                                    </div>
+
+                                </div>
+
+                            </a>
+                        </div>
+
+
+                        <!-- MEMBER 04 -->
+                        <div class="col-6 col-lg-3">
+                            <a href="./team/robert-fox.html" class="team-card-link">
+
+                                <div class="card border-0 shadow-sm h-100">
+
+                                    <img src="./image/tem04.png"
+                                         class="card-img-top"
+                                         alt="Robert Fox">
+
+                                    <div class="card-body py-2">
+                                        <h6 class="mb-1">Robert Fox</h6>
+                                        <small class="text-muted">Senior Farmer Manager</small>
+                                    </div>
+
+                                </div>
+
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    </section>
+
+
+
+   <!-- =====================================
+       CLIENT TESTIMONIAL
+    ===================================== -->
+
+  <section class="testimonial-section py-4">
+
+    <div class="container">
+
+        <!-- TITLE & ARROWS -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2 class="fw-semibold mb-0">Client Testimonial</h2>
+
+           
+
+        </div>
+
+
+        <!-- TESTIMONIAL CAROUSEL -->
+        <div id="testimonialCarousel" class="carousel slide">
+
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+
+                    <div class="row g-3">
+
+                        <!-- REVIEW 01 -->
+                        <div class="col-12 col-md-4">
+
+                            <div class="card border-0 shadow-sm h-100 p-3">
+
+                                <i class="fa-solid fa-quote-left text-success fs-3 mb-2"></i>
+
+                                <p class="small text-muted">
+                                    Pellentesque eu nibh eget mauris congue mattis.
+                                    Phasellus imperdiet elit eu magna dictum, bibendum
+                                    cursus velit sodales. Donec sed neque eget.
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="./image/icon01.png"
+                                             width="40"
+                                             height="40"
+                                             class="rounded-circle"
+                                             alt="Robert Fox">
+
+                                        <div>
+                                            <h6>Robert Fox</h6>
+                                            <small class="text-muted">Customer</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-warning small">
+                                        ★★★★★
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- REVIEW 02 -->
+                        <div class="col-12 col-md-4">
+
+                            <div class="card border-0 shadow-sm h-100 p-3">
+
+                                <i class="fa-solid fa-quote-left text-success fs-3 mb-2"></i>
+
+                                <p class="small text-muted">
+                                    Pellentesque eu nibh eget mauris congue mattis.
+                                    Phasellus imperdiet elit eu magna dictum, bibendum
+                                    cursus velit sodales. Donec sed neque eget.
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="./image/icon02.png"
+                                             width="40"
+                                             height="40"
+                                             class="rounded-circle"
+                                             alt="Dianne Russell">
+
+                                        <div>
+                                            <h6 class="small mb-0">Dianne Russell</h6>
+                                            <small class="text-muted">Customer</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-warning small">
+                                        ★★★★★
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- REVIEW 03 -->
+                        <div class="col-12 col-md-4">
+
+                            <div class="card border-0 shadow-sm h-100 p-3">
+
+                                <i class="fa-solid fa-quote-left text-success fs-3 mb-2"></i>
+
+                                <p class="small text-muted">
+                                    Pellentesque eu nibh eget mauris congue mattis.
+                                    Phasellus imperdiet elit eu magna dictum, bibendum
+                                    cursus velit sodales. Donec sed neque eget.
+                                </p>
+
+                                <div class="d-flex justify-content-between align-items-center mt-auto">
+
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img src="./image/icon03.png"
+                                             width="40"
+                                             height="40"
+                                             class="rounded-circle"
+                                             alt="Eleanor Pena">
+
+                                        <div>
+                                            <h6 class="small mb-0">Eleanor Pena</h6>
+                                            <small class="text-muted">Customer</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="text-warning small">
+                                        ★★★★★
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+   </section>
+
+
+<!-- ==================
+ BRAND SECTION START
+ ================ -->
+
+
+   <section class="brand-section py-4">
+    <div class="container">
+        <div class="row align-items-center g-0">
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="#" class="brand-item">
+                    <img src="./image/01.png" alt="Brand 1">
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="#" class="brand-item">
+                    <img src="./image/02.png" alt="Brand 2">
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="#" class="brand-item">
+                    <img src="./image/03.png" alt="Brand 3">
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="#" class="brand-item">
+                    <img src="./image/04.png" alt="Brand 4">
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="#" class="brand-item">
+                    <img src="./image/05.png" alt="Brand 5">
+                </a>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-2">
+                <a href="#" class="brand-item">
+                    <img src="./image/06.png" alt="Brand 6">
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+
+</main>
+
+
+        <!-- =================================
+             NEWSLETTER SECTION START
+        ================================== -->
+
+        <section class="newsletter">
+
+            <div class="container">
+
+                <div class="logo">
+
+                    <a href="./index.html">
+                        <img src="./image/logo.png" alt="Ecobazar">
+                    </a>
+
+                </div>
+
+                <div class="news-text">
+
+                    <h3>Subscribe our Newsletter</h3>
+
+                    <p>Pellentesque eu nibh eget mauris congue mattis mattis.</p>
+
+                </div>
+
+                <form class="subscribe">
+
+                    <input type="email" placeholder="Your email address" required>
+
+                    <button type="submit">
+                        Subscribe
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             NEWSLETTER SECTION END
+        ================================== -->
+
+
+
+
+
+
+
+    
+
+  <!--=================================== 
+        FOOTER PRODUCTS  SECTION START 
+     ==================================== -->
+
+
+
+    <footer class="shopery-footer">
+
+        <div class="footer-main">
+
+            <div class="footer-container">
+
+                <!-- About -->
+                <div class="footer-col about-col">
+                    <div class="footerlogo"> <a href="/index.html"><img src="./image/FV ICON.png" alt=""></a>
+                        <h3>EcoBazar</h3>
+                    </div>
+
+                    <p>
+                        Morbi cursus porttitor enim lobortis molestie.
+                        Duis gravida turpis dui, eget bibendum magna
+                        congue nec.
+                    </p>
+
+                    <div class="contact-info">
+                        <a href="tel:2195550114">(219) 555-0114</a>
+                        <span>or</span>
+                        <a href="mailto:Proxy@gmail.com">Proxy@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- My Account -->
+                <div class="footer-col">
+                    <h4>My Account</h4>
+                    <ul>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Order History</a></li>
+                        <li><a href="./shopingcart.html">Shopping Cart</a></li>
+                        <li><a href="./wishlist.html">Wishlist</a></li>
+                        <li><a href="./setting.html">Settings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Helps -->
+                <div class="footer-col">
+                    <h4>Helps</h4>
+                    <ul>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="#">Faqs</a></li>
+                        <li><a href="#">Terms & Condition</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Proxy -->
+                <div class="footer-col">
+                    <h4>Proxy</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Product</a></li>
+                        <li><a href="#">Products Details</a></li>
+                        <li><a href="#">Track Order</a></li>
+                    </ul>
+                </div>
+
+                <!-- Instagram -->
+
+                <div class="footer-col instagram-col">
+                    <h4>Instagram</h4>
+
+                    <div class="instagram-grid">
+                        <a href="#"><img src="./image/F01.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F02.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F03.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F04.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F05.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F05.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F06.png" alt="Instagram"></a>
+                        <a href="#"><img src="./image/F07.png" alt="Instagram"></a>
+                    </div>
+
+                    <button type="button" id="openSubscribe">
+                        Subscribe
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom Footer -->
+        <div class="footer-bottom">
+
+            <div class="bottom-container">
+
+                <div class="social-links">
+                    <a href="#" class="facebook"><img src="./image/Social Media.png" alt=""></a>
+                    <a href="#" class="facebook"><img src="./image/Social Media (1).png" alt=""></a>
+                    <a href="#" class="facebook"><img src="./image/Social Media (2).png" alt=""></a>
+                    <a href="#" class="facebook"><img src="./image/Social Media (3).png" alt=""></a>
+                </div>
+
+                <p>Shopery eCommerce © 2021. All Rights Reserved</p>
+
+                <div class="payment-methods">
+                    <a href="#"><img src="./image/Method=ApplePay.png" alt=""></a>
+                    <a href="#"><img src="./image/Method=Visa.png" alt=""></a>
+                    <a href="#"><img src="./image/Method=Discover.png" alt=""></a>
+                    <a href="#"><img src="./image/Method=Mastercard.png" alt=""></a>
+                    <a href="#"><img src="./image/Cart.png" alt=""></a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+
+
+    <!-- SUBSCRIBE POPUP START -->
+    <div class="subscribe-popup-overlay" id="subscribePopup">
+
+        <div class="subscribe-popup">
+
+            <!-- Close Button -->
+            <button type="button" class="subscribe-popup-close" id="subscribeClose">
+                &times;
+            </button>
+
+            <!-- Left Image -->
+            <div class="subscribe-popup-image">
+                <img src="./image/BG.png" alt="Subscribe">
+            </div>
+
+            <!-- Right Content -->
+            <div class="subscribe-popup-content">
+
+                <h2>
+                    Subscribe to Our<br>
+                    Newsletter
+                </h2>
+
+                <p>
+                    Subscribe to our newsletter and save your
+                    <strong>20% money</strong> with discount code today.
+                </p>
+
+                <!-- Subscribe Form -->
+                <form id="subscribeForm">
+
+                    <input type="email" id="subscribeEmail" placeholder="Enter your email" required>
+
+                    <button type="submit">
+                        Subscribe
+                    </button>
+
+                </form>
+
+                <!-- Don't Show Again -->
+                <label class="subscribe-dont-show">
+                    <input type="checkbox" id="subscribeDontShow">
+                    Do not show this window
+                </label>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- SUBSCRIBE POPUP END -->
+
+
+
+    <!--=================================== 
+        FOOTER PRODUCTS  SECTION END 
+     ==================================== -->
+
+
+
+
+
+
+    <script src="login.js"></script>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/newsletter.js"></script>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>
